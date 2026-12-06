@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "author": "Alexandre Eliezer Fortes",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": 60,
+      "left": -280,
+      "attrs": {
+        "ppm": "400"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 90,
+      "left": 200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 60,
+      "left": 390,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -10,
+      "left": 480,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt1",
+      "top": 20,
+      "left": -280,
+      "attrs": {
+        "text": "Sensor de gás MQ-2"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt2",
+      "top": -50,
+      "left": 440,
+      "attrs": {
+        "text": "Exaustor (LED)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 150,
+      "left": 400,
+      "rotate": 90,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt3",
+      "top": 200,
+      "left": 430,
+      "attrs": {
+        "text": "Pull-down 10k"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "gas1:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "gas1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gas1:AOUT",
+      "esp:34",
+      "green",
+      []
+    ],
+    [
+      "relay1:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relay1:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relay1:IN",
+      "esp:26",
+      "orange",
+      []
+    ],
+    [
+      "relay1:COM",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relay1:NO",
+      "r1:1",
+      "blue",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "blue",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "r2:1",
+      "relay1:NO",
+      "blue",
+      []
+    ],
+    [
+      "r2:2",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
